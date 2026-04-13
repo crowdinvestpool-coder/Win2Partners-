@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Win2Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF6B00;--orange2:#FF9A3C;--dark:#0a0a0a;--card:#141414;--card2:#1a1a1a;--border:#2a2a2a;--text:#f0f0f0;--muted:#777;--green:#22c55e;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dark);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;padding:36px 16px 60px;background-image:radial-gradient(ellipse at 15% 15%,rgba(255,107,0,.07) 0%,transparent 55%),radial-gradient(ellipse at 85% 85%,rgba(255,107,0,.04) 0%,transparent 55%);}
+.wrap{max-width:580px;margin:0 auto;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,12vw,88px);letter-spacing:4px;background:linear-gradient(135deg,#FF6B00,#FF9A3C,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;animation:fadeDown .7s ease both;}
+.tagline{color:var(--muted);font-size:12px;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:32px;animation:fadeDown .7s .1s ease both;}
+.section-label{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:12px;}
+.lang-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px;animation:fadeDown .7s .2s ease both;}
+.lang-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:50px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px;transition:all .2s;white-space:nowrap;}
+.lang-btn:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);}
+.lang-btn.active{background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(255,107,0,.35);}
+.audience-tabs{display:flex;gap:10px;margin-bottom:20px;animation:fadeUp .6s .3s ease both;}
+.aud-btn{flex:1;padding:13px 10px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .2s;}
+.aud-btn:hover{transform:translateY(-2px);}
+.aud-btn.active-aud{border-color:currentColor;}
+.aud-btn.blue-aud{color:#60a5fa;}.aud-btn.blue-aud.active-aud{background:rgba(59,130,246,.12);box-shadow:0 4px 16px rgba(59,130,246,.2);}
+.aud-btn.green-aud{color:#4ade80;}.aud-btn.green-aud.active-aud{background:rgba(34,197,94,.12);box-shadow:0 4px 16px rgba(34,197,94,.2);}
+.aud-btn.orange-aud{color:var(--orange2);}.aud-btn.orange-aud.active-aud{background:rgba(255,107,0,.12);box-shadow:0 4px 16px rgba(255,107,0,.2);}
+.content-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;animation:fadeUp .6s .4s ease both;position:relative;overflow:hidden;margin-bottom:28px;}
+.content-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange2),#FFD700);}
+.msg-block{display:none;}.msg-block.visible{display:block;animation:fadeIn .35s ease;}
+.aud-block{display:none;}.aud-block.visible{display:block;animation:fadeIn .3s ease;}
+.msg-section{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+.msg-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.msg-section h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;font-weight:600;}
+.msg-text{font-size:14px;line-height:1.75;color:#ccc;white-space:pre-line;}
+.msg-text strong{color:var(--orange2);}
+.btn-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center;}
+.join-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;text-decoration:none;padding:10px 20px;border-radius:50px;font-weight:600;font-size:13px;transition:all .2s;box-shadow:0 4px 16px rgba(255,107,0,.3);}
+.join-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,0,.45);}
+.copy-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:10px 16px;border-radius:50px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:12px;transition:all .2s;}
+.copy-btn:hover{border-color:var(--orange);color:var(--orange);}
+.copy-btn.copied{border-color:var(--green);color:var(--green);}
+.submenu{margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+.sub-link{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:11px 16px;text-decoration:none;color:var(--text);font-size:13px;transition:all .2s;}
+.sub-link:hover{border-color:var(--orange);color:var(--orange2);transform:translateX(4px);}
+.sub-num{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange2));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.make-page-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:28px;position:relative;overflow:hidden;animation:fadeUp .6s .5s ease both;}
+.make-page-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#a855f7,#6366f1,#3b82f6);}
+.make-page-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;background:linear-gradient(135deg,#a855f7,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.make-page-desc{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:16px;}
+.make-page-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.make-step{display:flex;align-items:flex-start;gap:10px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;color:#ccc;}
+.make-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;padding:12px 24px;border-radius:50px;font-weight:600;font-size:14px;cursor:pointer;border:none;font-family:'Outfit',sans-serif;transition:all .2s;box-shadow:0 4px 16px rgba(168,85,247,.3);text-decoration:none;}
+.make-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(168,85,247,.45);}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px;max-width:440px;width:100%;position:relative;animation:scaleIn .3s ease;max-height:90vh;overflow-y:auto;}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--card2);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{color:var(--text);border-color:var(--orange);}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;background:linear-gradient(135deg,#a855f7,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.modal-sub{color:var(--muted);font-size:13px;margin-bottom:22px;}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;display:block;}
+.form-input{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;color:var(--text);font-family:'Outfit',sans-serif;font-size:14px;transition:border-color .2s;outline:none;}
+.form-input:focus{border-color:#a855f7;}
+.wallet-box{background:var(--card2);border:1px solid rgba(168,85,247,.3);border-radius:12px;padding:14px 16px;margin-bottom:16px;}
+.wallet-label{font-size:11px;letter-spacing:1.5px;color:#a855f7;text-transform:uppercase;margin-bottom:6px;}
+.wallet-addr{font-size:11px;color:#c084fc;word-break:break-all;font-family:monospace;cursor:pointer;}
+.wallet-addr:hover{color:#e9d5ff;}
+.price-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);border-radius:50px;padding:6px 14px;font-size:13px;font-weight:600;color:#c084fc;margin-bottom:18px;}
+.preview-box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;position:relative;overflow:hidden;}
+.preview-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:rgba(168,85,247,.07);pointer-events:none;white-space:nowrap;transform:rotate(-12deg);}
+.preview-content{position:relative;z-index:1;}
+.preview-title{font-size:13px;font-weight:600;color:#a855f7;margin-bottom:4px;}
+.preview-desc{font-size:12px;color:var(--muted);}
+.submit-btn{width:100%;background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;padding:14px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:none;font-family:'Outfit',sans-serif;transition:all .2s;box-shadow:0 4px 16px rgba(168,85,247,.3);}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(168,85,247,.45);}
+.modal-note{font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6;}
+.social-section{margin-bottom:28px;animation:fadeUp .6s .6s ease both;}
+.social-title{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.social-grid{display:flex;flex-direction:column;gap:8px;}
+.social-link{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 18px;text-decoration:none;color:var(--text);transition:all .2s;}
+.social-link:hover{transform:translateY(-2px);}
+.social-link.tg:hover{border-color:#29a4d4;box-shadow:0 4px 16px rgba(41,164,212,.2);}
+.social-link.wa:hover{border-color:#25d366;box-shadow:0 4px 16px rgba(37,211,102,.2);}
+.social-link.yt:hover{border-color:#ff0000;box-shadow:0 4px 16px rgba(255,0,0,.2);}
+.social-link.pando:hover{border-color:var(--orange);box-shadow:0 4px 16px rgba(255,107,0,.2);}
+.social-link.gwc:hover{border-color:#4ade80;box-shadow:0 4px 16px rgba(74,222,128,.2);}
+.social-icon{font-size:24px;flex-shrink:0;}
+.social-info{flex:1;}
+.social-name{font-size:14px;font-weight:600;}
+.social-handle{font-size:12px;color:var(--muted);margin-top:2px;}
+.social-arrow{color:var(--muted);font-size:16px;transition:transform .2s;}
+.social-link:hover .social-arrow{transform:translateX(4px);}
+.footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px;padding-top:8px;animation:fadeUp .6s .7s ease both;}
+.footer a{color:var(--orange);text-decoration:none;font-weight:600;}
+.footer a:hover{color:var(--orange2);}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo">WIN²PARTNERS</div>
+<div class="tagline">Select your language — Выберите язык</div>
+<div class="section-label">🌐 Language / Язык</div>
+<div class="lang-grid">
+  <button class="lang-btn active" onclick="setLang('ru',this)">🇷🇺 Русский</button>
+  <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 English</button>
+  <button class="lang-btn" onclick="setLang('ar',this)">🇸🇦 العربية</button>
+  <button class="lang-btn" onclick="setLang('es',this)">🇪🇸 Español</button>
+  <button class="lang-btn" onclick="setLang('hi',this)">🇮🇳 हिंदी</button>
+  <button class="lang-btn" onclick="setLang('et',this)">🇪🇪 Eesti</button>
+  <button class="lang-btn" onclick="setLang('gr',this)">🇬🇷 Ελληνικά</button>
+  <button class="lang-btn" onclick="setLang('de',this)">🇩🇪 Deutsch</button>
+  <button class="lang-btn" onclick="setLang('lt',this)">🇱🇹 Lietuvių</button>
+  <button class="lang-btn" onclick="setLang('lv',this)">🇱🇻 Latviešu</button>
+</div>
+
+<div class="audience-tabs">
+  <button class="aud-btn blue-aud active-aud" onclick="setAud('person',this)">🔵<span>Person</span></button>
+  <button class="aud-btn green-aud" onclick="setAud('todo',this)">🟢<span>To-do</span></button>
+  <button class="aud-btn orange-aud" onclick="setAud('share',this)">🟠<span>Share</span></button>
+</div>
+
+<div class="content-card">
+
+<!-- RUSSIAN -->
+<div class="msg-block visible" id="lang-ru">
+  <div class="aud-block visible" id="ru-person">
+    <div class="msg-section">
+      <h3>👥 Группа 1 — Член кредитного кооператива</h3>
+      <div class="msg-text">🌐 <strong>Сообщество становится пользователем бизнес-модели!</strong>
+
+Win2Partners — криптобанк, VPN, бинарные опции, е-игры и многое другое.
+
+💰 <strong>2 способа заработать:</strong>
+📈 Пассивный — WinToken от $50, цена $0,6 → $1. Доход 8%–15% в месяц.
+🤝 Активный — привлекаем 5 партнёров, получай 100% от взносов каждый месяц!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Начать</a><button class="copy-btn" onclick="copyMsg(this,'ru_p1')">📋 Копировать</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Криптобанк — открыть счёт</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu Casino — играть</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Бинарные опции — начать</a>
+      </div>
+    </div>
+    <div class="msg-section">
+      <h3>💰 Группа 3 — Пассивный инвестор</h3>
+      <div class="msg-text">💰 <strong>Проверенная возможность дохода</strong>
+
+📈 WinCoin от $50. Цена $0,6 → $1. Ежедневные выплаты USDT + 8–15% в месяц.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Инвестировать</a><button class="copy-btn" onclick="copyMsg(this,'ru_p3')">📋 Копировать</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🪙 Купить WinCoin</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>📈 Партнёрская программа</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>💸 Вывод USDT</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="ru-todo">
+    <div class="msg-section">
+      <h3>✅ To-do — Следующие шаги</h3>
+      <div class="msg-text">1️⃣ Зарегистрироваться по ссылке
+2️⃣ Выбрать лицензию (Lite $5 / Pro $20 / Ultra $100)
+3️⃣ Пригласить 5 партнёров
+4️⃣ Получать бонусы каждый месяц</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Начать сейчас</a><button class="copy-btn" onclick="copyMsg(this,'ru_t1')">📋 Копировать</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Регистрация</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Выбор лицензии</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Пригласить партнёров</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="ru-share">
+    <div class="msg-section">
+      <h3>🟠 Share — Поделиться</h3>
+      <div class="msg-text">🚀 <strong>Win2Partners — зарабатывай без границ!</strong>
+💰 От $50. Доход 8–15% в месяц.
+🤝 5 партнёров = 100% бонус каждый месяц!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Открыть</a><button class="copy-btn" onclick="copyMsg(this,'ru_s1')">📋 Копировать</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE&text=Win2Partners%20%E2%80%94%20%D0%B7%D0%B0%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BE%D0%BA%20%D0%B1%D0%B5%D0%B7%20%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86!" target="_blank"><span class="sub-num">1</span>✈️ Поделиться в Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 Поделиться в WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Скопировать ссылку</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENGLISH -->
+<div class="msg-block" id="lang-en">
+  <div class="aud-block visible" id="en-person">
+    <div class="msg-section">
+      <h3>👥 Group 1 — Community Member</h3>
+      <div class="msg-text">🌐 <strong>The community becomes a business model user!</strong>
+
+Win2Partners — crypto bank, VPN, binary options, e-games and more.
+
+📈 Passive — WinToken from $50, price $0.6→$1. Monthly 8%–15%.
+🤝 Active — bring 5 partners, get 100% of contributions every month!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Join Now</a><button class="copy-btn" onclick="copyMsg(this,'en_p1')">📋 Copy</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Crypto Bank — open account</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu Casino — play now</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Binary Options — start trading</a>
+      </div>
+    </div>
+    <div class="msg-section">
+      <h3>💰 Group 3 — Passive Investor</h3>
+      <div class="msg-text">💰 <strong>Proven income opportunity</strong>
+
+📈 WinCoin token from $50. Price $0.6→$1. Daily USDT + 8–15% monthly.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Invest</a><button class="copy-btn" onclick="copyMsg(this,'en_p3')">📋 Copy</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🪙 Buy WinCoin token</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>📈 Affiliate program</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>💸 Withdraw USDT</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="en-todo">
+    <div class="msg-section"><h3>✅ To-do — Next Steps</h3>
+      <div class="msg-text">1️⃣ Register via the link
+2️⃣ Choose license (Lite $5 / Pro $20 / Ultra $100)
+3️⃣ Invite 5 partners
+4️⃣ Receive bonuses every month</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Start</a><button class="copy-btn" onclick="copyMsg(this,'en_t1')">📋 Copy</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Register</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Choose license</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Invite partners</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="en-share">
+    <div class="msg-section"><h3>🟠 Share</h3>
+      <div class="msg-text">🚀 <strong>Win2Partners — earn without limits!</strong>
+💰 From $50. Return 8–15% monthly.
+🤝 5 partners = 100% bonus every month!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Open</a><button class="copy-btn" onclick="copyMsg(this,'en_s1')">📋 Copy</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE&text=Win2Partners%20%E2%80%94%20earn%20without%20limits!" target="_blank"><span class="sub-num">1</span>✈️ Share on Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 Share on WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Copy link</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARABIC -->
+<div class="msg-block" id="lang-ar" dir="rtl">
+  <div class="aud-block visible" id="ar-person">
+    <div class="msg-section">
+      <h3>👥 المجموعة 1</h3>
+      <div class="msg-text" style="text-align:right">🌐 <strong>المجتمع يصبح مستخدماً لنموذج عمل تجاري!</strong>
+
+Win2Partners — بنك كريبتو، VPN، خيارات ثنائية، ألعاب وأكثر.
+
+📈 سلبي — WinToken من $50، السعر $0.6→$1. عائد 8%–15% شهرياً.
+🤝 نشط — اجلب 5 شركاء، احصل على 100% كمكافأة كل شهر!</div>
+      <div class="btn-row" style="justify-content:flex-end"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 ابدأ</a><button class="copy-btn" onclick="copyMsg(this,'ar_p1')">📋 نسخ</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 بنك كريبتو</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 كازينو WinZu</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 خيارات ثنائية</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="ar-todo">
+    <div class="msg-section"><h3>✅ المهام</h3>
+      <div class="msg-text" style="text-align:right">1️⃣ التسجيل · 2️⃣ اختيار الترخيص · 3️⃣ دعوة 5 شركاء · 4️⃣ استلام المكافآت</div>
+      <div class="btn-row" style="justify-content:flex-end"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 ابدأ</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 التسجيل</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 الترخيص</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 دعوة الشركاء</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="ar-share">
+    <div class="msg-section"><h3>🟠 مشاركة</h3>
+      <div class="msg-text" style="text-align:right">🚀 شارك مع أصدقائك! Win2Partners — دخل من $50.</div>
+      <div class="btn-row" style="justify-content:flex-end"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 فتح</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">1</span>✈️ تيليغرام</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 واتساب</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 نسخ الرابط</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPANISH -->
+<div class="msg-block" id="lang-es">
+  <div class="aud-block visible" id="es-person">
+    <div class="msg-section">
+      <h3>👥 Grupo 1 — Miembro</h3>
+      <div class="msg-text">🌐 <strong>¡La comunidad se convierte en usuaria del modelo de negocio!</strong>
+
+Win2Partners — banco cripto, VPN, opciones binarias, e-juegos y más.
+
+📈 Pasivo — WinToken desde $50, precio $0,6→$1. Rendimiento 8%–15%.
+🤝 Activo — trae 5 socios, recibe 100% de aportaciones. ¡Cada mes!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Unirse</a><button class="copy-btn" onclick="copyMsg(this,'es_p1')">📋 Copiar</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Banco Cripto</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 Casino WinZu</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Opciones Binarias</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="es-todo">
+    <div class="msg-section"><h3>✅ To-do</h3>
+      <div class="msg-text">1️⃣ Regístrate · 2️⃣ Elige licencia · 3️⃣ Invita 5 socios · 4️⃣ ¡Cobra bonos!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Empezar</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Registro</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Licencia</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Socios</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="es-share">
+    <div class="msg-section"><h3>🟠 Compartir</h3>
+      <div class="msg-text">🚀 ¡Comparte con amigos! Win2Partners — ingresos desde $50.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Abrir</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">1</span>✈️ Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Enlace</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HINDI -->
+<div class="msg-block" id="lang-hi">
+  <div class="aud-block visible" id="hi-person">
+    <div class="msg-section">
+      <h3>👥 समूह 1</h3>
+      <div class="msg-text">🌐 <strong>समुदाय एक व्यापार मॉडल का उपयोगकर्ता बनता है!</strong>
+
+Win2Partners — क्रिप्टो बैंक, VPN, बाइनरी ऑप्शन, ई-गेम्स।
+
+📈 पैसिव — $50 से WinToken, $0.6→$1. मासिक 8%–15%.
+🤝 एक्टिव — 5 पार्टनर्स, 100% बोनस हर महीने!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 शुरू करें</a><button class="copy-btn" onclick="copyMsg(this,'hi_p1')">📋 कॉपी</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 क्रिप्टो बैंक</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu कैसीनो</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 बाइनरी ऑप्शन</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="hi-todo">
+    <div class="msg-section"><h3>✅ To-do</h3>
+      <div class="msg-text">1️⃣ रजिस्टर · 2️⃣ लाइसेंस · 3️⃣ 5 पार्टनर · 4️⃣ बोनस</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 शुरू</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 रजिस्ट्रेशन</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 लाइसेंस</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 पार्टनर्स</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="hi-share">
+    <div class="msg-section"><h3>🟠 शेयर करें</h3>
+      <div class="msg-text">🚀 दोस्तों के साथ शेयर करें! Win2Partners — $50 से कमाई।</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 खोलें</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">1</span>✈️ Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 लिंक</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ESTONIAN -->
+<div class="msg-block" id="lang-et">
+  <div class="aud-block visible" id="et-person">
+    <div class="msg-section">
+      <h3>👥 Grupp 1 — Hoiu-laenu ühistu liige</h3>
+      <div class="msg-text">🌐 <strong>Kogukond muutub ärimudeli kasutajaks!</strong>
+
+Win2Partners — krüptopank, VPN, binaarsed optsioonid, e-mängud ja palju muud.
+
+📈 Passiivne — WinToken alates $50, hind $0,6→$1. Kuu tulu 8%–15%.
+🤝 Aktiivne — liidame 5 partnerit, saa 100% panustest. Iga kuu!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Alusta</a><button class="copy-btn" onclick="copyMsg(this,'et_p1')">📋 Kopeeri</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Krüptopank</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu kasiino</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Binaarsed optsioonid</a>
+      </div>
+    </div>
+    <div class="msg-section">
+      <h3>💰 Grupp 3 — Passiivne investor</h3>
+      <div class="msg-text">💰 <strong>Tõestatud tuluvõimalus investorile</strong>
+
+📈 WinCoin token alates $50. Hind $0,6→$1. Päevased USDT väljamaksed + 8–15% kuine tootlus.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Tutvu ja liitu</a><button class="copy-btn" onclick="copyMsg(this,'et_p3')">📋 Kopeeri</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🪙 Osta WinCoin</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>📈 Partnerprogramm</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>💸 USDT väljamakse</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="et-todo">
+    <div class="msg-section"><h3>✅ To-do — Järgmised sammud</h3>
+      <div class="msg-text">1️⃣ Registreeru lingiga
+2️⃣ Vali litsents (Lite $5 / Pro $20 / Ultra $100)
+3️⃣ Kutsu 5 partnerit
+4️⃣ Saa boonuseid iga kuu</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Alusta kohe</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Registreerimine</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Litsentsi valimine</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Partnerite kutsumine</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="et-share">
+    <div class="msg-section"><h3>🟠 Jaga</h3>
+      <div class="msg-text">🚀 Jaga sõpradega! Win2Partners — passiivne ja aktiivne tulu alates $50.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Ava</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE&text=Win2Partners%20%E2%80%94%20teeni%20piiranguteta!" target="_blank"><span class="sub-num">1</span>✈️ Jaga Telegramis</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 Jaga WhatsAppis</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Kopeeri link</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GREEK -->
+<div class="msg-block" id="lang-gr">
+  <div class="aud-block visible" id="gr-person">
+    <div class="msg-section">
+      <h3>👥 Ομάδα 1</h3>
+      <div class="msg-text">🌐 <strong>Η κοινότητα γίνεται χρήστης επιχειρηματικού μοντέλου!</strong>
+
+Win2Partners — κρύπτο τράπεζα, VPN, δυαδικές επιλογές, e-παιχνίδια.
+
+📈 Παθητικό — WinToken από $50, τιμή $0,6→$1. Μηνιαία 8%–15%.
+🤝 Ενεργό — 5 συνεργάτες, λάβε 100% μπόνους κάθε μήνα!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Ξεκίνα</a><button class="copy-btn" onclick="copyMsg(this,'gr_p1')">📋 Αντιγραφή</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Κρύπτο Τράπεζα</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu Casino</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Δυαδικές Επιλογές</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="gr-todo">
+    <div class="msg-section"><h3>✅ To-do</h3>
+      <div class="msg-text">1️⃣ Εγγραφή · 2️⃣ Άδεια · 3️⃣ 5 συνεργάτες · 4️⃣ Μπόνους!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Έναρξη</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Εγγραφή</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Άδεια</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Συνεργάτες</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="gr-share">
+    <div class="msg-section"><h3>🟠 Κοινοποίηση</h3>
+      <div class="msg-text">🚀 Μοιράσου με φίλους! Win2Partners — εισόδημα από $50.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Άνοιγμα</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">1</span>✈️ Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Σύνδεσμος</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GERMAN -->
+<div class="msg-block" id="lang-de">
+  <div class="aud-block visible" id="de-person">
+    <div class="msg-section">
+      <h3>👥 Gruppe 1 — Community-Mitglied</h3>
+      <div class="msg-text">🌐 <strong>Die Community wird zum Nutzer eines Geschäftsmodells!</strong>
+
+Win2Partners — Krypto-Bank, VPN, binäre Optionen, E-Games und mehr.
+
+📈 Passiv — WinToken ab $50, Preis $0,6→$1. Monatsrendite 8%–15%.
+🤝 Aktiv — bringe 5 Partner, erhalte 100% der Beiträge jeden Monat!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Jetzt starten</a><button class="copy-btn" onclick="copyMsg(this,'de_p1')">📋 Kopieren</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Krypto-Bank</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu Casino</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Binäre Optionen</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="de-todo">
+    <div class="msg-section"><h3>✅ To-do</h3>
+      <div class="msg-text">1️⃣ Registrieren · 2️⃣ Lizenz wählen · 3️⃣ 5 Partner einladen · 4️⃣ Boni erhalten</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Starten</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Registrierung</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Lizenz</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Partner</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="de-share">
+    <div class="msg-section"><h3>🟠 Teilen</h3>
+      <div class="msg-text">🚀 Teile mit Freunden! Win2Partners — Einkommen ab $50.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Öffnen</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">1</span>✈️ Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Link</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LITHUANIAN -->
+<div class="msg-block" id="lang-lt">
+  <div class="aud-block visible" id="lt-person">
+    <div class="msg-section">
+      <h3>👥 Grupė 1</h3>
+      <div class="msg-text">🌐 <strong>Bendruomenė tampa verslo modelio naudotoja!</strong>
+
+Win2Partners — kripto bankas, VPN, dvejetainiai opcionai, e-žaidimai.
+
+📈 Pasyvus — WinToken nuo $50, kaina $0,6→$1. Mėnesinis 8%–15%.
+🤝 Aktyvus — surink 5 partnerius, gauk 100% kiekvieną mėnesį!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Pradėti</a><button class="copy-btn" onclick="copyMsg(this,'lt_p1')">📋 Kopijuoti</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Kripto Bankas</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu Casino</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Dvejetainiai opcionai</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="lt-todo">
+    <div class="msg-section"><h3>✅ To-do</h3>
+      <div class="msg-text">1️⃣ Registruotis · 2️⃣ Licencija · 3️⃣ 5 partneriai · 4️⃣ Bonusai</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Pradėti</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Registracija</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Licencija</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Partneriai</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="lt-share">
+    <div class="msg-section"><h3>🟠 Dalintis</h3>
+      <div class="msg-text">🚀 Pasidalink su draugais! Win2Partners — pajamos nuo $50.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Atidaryti</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">1</span>✈️ Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Nuoroda</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LATVIAN -->
+<div class="msg-block" id="lang-lv">
+  <div class="aud-block visible" id="lv-person">
+    <div class="msg-section">
+      <h3>👥 Grupa 1</h3>
+      <div class="msg-text">🌐 <strong>Kopiena kļūst par biznesa modeļa lietotāju!</strong>
+
+Win2Partners — kripto banka, VPN, binārie opcioni, e-spēles.
+
+📈 Pasīvs — WinToken no $50, cena $0,6→$1. Mēneša 8%–15%.
+🤝 Aktīvs — atved 5 partnerus, saņem 100% katru mēnesi!</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Sākt</a><button class="copy-btn" onclick="copyMsg(this,'lv_p1')">📋 Kopēt</button></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>🏦 Kripto Banka</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>🎮 WinZu Casino</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>📊 Binārie Opcioni</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="lv-todo">
+    <div class="msg-section"><h3>✅ To-do</h3>
+      <div class="msg-text">1️⃣ Reģistrēties · 2️⃣ Licence · 3️⃣ 5 partneri · 4️⃣ Bonusi</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Sākt</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">1</span>📝 Reģistrācija</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">2</span>💳 Licence</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>👥 Partneri</a>
+      </div>
+    </div>
+  </div>
+  <div class="aud-block" id="lv-share">
+    <div class="msg-section"><h3>🟠 Dalīties</h3>
+      <div class="msg-text">🚀 Dalies ar draugiem! Win2Partners — ienākumi no $50.</div>
+      <div class="btn-row"><a class="join-btn" href="https://win2.pro?ic=BnE" target="_blank">👉 Atvērt</a></div>
+      <div class="submenu">
+        <a class="sub-link" href="https://t.me/share/url?url=https://win2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">1</span>✈️ Telegram</a>
+        <a class="sub-link" href="https://wa.me/?text=Win2Partners%20https%3A%2F%2Fwin2.pro%3Fic%3DBnE" target="_blank"><span class="sub-num">2</span>💬 WhatsApp</a>
+        <a class="sub-link" href="https://win2.pro?ic=BnE" target="_blank"><span class="sub-num">3</span>🔗 Saite</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content-card -->
+
+<!-- MAKE YOUR PAGE -->
+<div class="make-page-card">
+  <div class="make-page-title">✨ Tee oma leht / Make your page</div>
+  <div class="make-page-desc">Isikustatud Win2Partners leht sinu enda viitelingiga. Partnerid registreeruvad sinu kaudu — tulu läheb sinule. 10 keelt · Automaatne aktiveerimine.</div>
+  <div class="make-page-steps">
+    <div class="make-step"><span>🔗</span><span>Lisa oma Win2Partners viitelink</span></div>
+    <div class="make-step"><span>💜</span><span>Maksa 1 USDT (BEP-20) — automaatne kontroll</span></div>
+    <div class="make-step"><span>⚡</span><span>Leht aktiveerub 5–15 min — jagad kohe!</span></div>
+  </div>
+  <button class="make-cta" onclick="openModal()">✨ Lisa oma kutsuja link — 1 USDT</button>
+</div>
+
+<!-- SOCIAL LINKS -->
+<div class="social-section">
+  <div class="social-title">🔗 Connect / Ühenda</div>
+  <div class="social-grid">
+    <a class="social-link tg" href="https://t.me/heispaces" target="_blank">
+      <span class="social-icon">✈️</span>
+      <div class="social-info"><div class="social-name">Telegram</div><div class="social-handle">@heispaces</div></div>
+      <span class="social-arrow">›</span>
+    </a>
+    <a class="social-link wa" href="https://whatsapp.com/channel/0029VbCeDJX4o7qKNxGVSz2n" target="_blank">
+      <span class="social-icon">💬</span>
+      <div class="social-info"><div class="social-name">WhatsApp Business</div><div class="social-handle">Win2Partners Channel</div></div>
+      <span class="social-arrow">›</span>
+    </a>
+    <a class="social-link yt" href="https://youtube.com/playlist?list=PLkCECCbJaKmmzqweTIneT4B6y4uIBhRGH&si=6Yfs1G-rc-EwK6av" target="_blank">
+      <span class="social-icon">▶️</span>
+      <div class="social-info"><div class="social-name">YouTube</div><div class="social-handle">English Playlist</div></div>
+      <span class="social-arrow">›</span>
+    </a>
+    <a class="social-link pando" href="https://t.me/Pan_do_bot?startapp=7315472652" target="_blank">
+      <span class="social-icon">🐼</span>
+      <div class="social-info"><div class="social-name">Presentation · PanDo</div><div class="social-handle">Telegram Bot</div></div>
+      <span class="social-arrow">›</span>
+    </a>
+    <a class="social-link gwc" href="#" target="_blank">
+      <span class="social-icon">🚀</span>
+      <div class="social-info"><div class="social-name">Booster · GWC</div><div class="social-handle">GooglePay · Coming soon</div></div>
+      <span class="social-arrow">›</span>
+    </a>
+  </div>
+</div>
+
+<div class="footer">
+  <a href="https://win2.pro?ic=BnE" target="_blank">Win2Partners©</a>
+  &nbsp;·&nbsp; 10 languages &nbsp;·&nbsp; 200+ countries
+</div>
+
+</div><!-- wrap -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">✨ Oma leht</div>
+    <div class="modal-sub">Isikustatud Win2Partners leht sinu viitelingiga · 10 keelt · Automaatne aktiveerimine</div>
+    <div class="preview-box">
+      <div class="preview-watermark">WIN²PARTNERS</div>
+      <div class="preview-content">
+        <div class="preview-title">Eelvaade — mustvalge vesipildiga disain</div>
+        <div class="preview-desc">Sinu viitelink · 10 keelt lippudega · Person / To-do / Share nupud · Sotsiaalsed lingid</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Sinu Win2Partners viitelink *</label>
+      <input class="form-input" id="ref-link" type="text" placeholder="https://win2.pro?ic=SINUKOOD">
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mail aktiveerimise teateks</label>
+      <input class="form-input" id="ref-email" type="email" placeholder="sinuemail@gmail.com">
+    </div>
+    <div class="wallet-box">
+      <div class="wallet-label">💜 Saada 1 USDT BEP-20 aadressile:</div>
+      <div class="wallet-addr" onclick="copyWallet(this)">0x7449e50e576cAAcCC21259d982972Ad0f518E6C6</div>
+      <div style="font-size:11px;color:#555;margin-top:6px">👆 Kliki kopeerimiseks · Võrk: BNB Smart Chain (BEP-20)</div>
+    </div>
+    <div class="price-badge">💜 Hind: 1 USDT · Ühekordne makse</div>
+    <button class="submit-btn" onclick="submitOrder()">⚡ Saada taotlus</button>
+    <div class="modal-note">Pärast makse saatmist kontrollib süsteem laekumist automaatselt.<br>Leht aktiveerub 5–15 min jooksul. Teade saadetakse e-mailile.</div>
+  </div>
+</div>
+
+<script>
+let currentLang='ru', currentAud='person';
+function setLang(lang,btn){
+  document.querySelectorAll('.msg-block').forEach(b=>b.classList.remove('visible'));
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('lang-'+lang).classList.add('visible');
+  btn.classList.add('active');
+  currentLang=lang;
+  setAudInner(currentAud);
+}
+function setAud(aud,btn){
+  document.querySelectorAll('.aud-btn').forEach(b=>b.classList.remove('active-aud'));
+  btn.classList.add('active-aud');
+  currentAud=aud;
+  setAudInner(aud);
+}
+function setAudInner(aud){
+  const block=document.getElementById('lang-'+currentLang);
+  if(!block)return;
+  block.querySelectorAll('.aud-block').forEach(b=>b.classList.remove('visible'));
+  const t=document.getElementById(currentLang+'-'+aud);
+  if(t)t.classList.add('visible');
+}
+const msgs={
+  ru_p1:`🌐 Сообщество становится пользователем бизнес-модели!\n\nWin2Partners — криптобанк, VPN, бинарные опции, е-игры.\n\n📈 Пассивный — WinToken от $50, цена $0,6→$1. Доход 8%–15%/мес.\n🤝 Активный — 5 партнёров = 100% от взносов каждый месяц!\n\n👉 https://win2.pro?ic=BnE`,
+  ru_p3:`💰 Проверенная возможность дохода\n\nWinCoin от $50. Цена $0,6→$1. Ежедневные USDT + 8–15%/мес.\n\n👉 https://win2.pro?ic=BnE`,
+  ru_t1:`📌 Что нужно сделать:\n1️⃣ Зарегистрироваться\n2️⃣ Выбрать лицензию (Lite $5/Pro $20/Ultra $100)\n3️⃣ Пригласить 5 партнёров\n4️⃣ Получать бонусы каждый месяц\n\n👉 https://win2.pro?ic=BnE`,
+  ru_s1:`🚀 Win2Partners — зарабатывай без границ!\n💰 От $50. Доход 8–15%/мес.\n🤝 5 партнёров = 100% бонус каждый месяц!\n\n👉 https://win2.pro?ic=BnE`,
+  en_p1:`🌐 The community becomes a business model user!\n\nWin2Partners — crypto bank, VPN, binary options, e-games.\n\n📈 Passive — WinToken from $50, price $0.6→$1. Monthly 8%–15%.\n🤝 Active — 5 partners = 100% bonus every month!\n\n👉 https://win2.pro?ic=BnE`,
+  en_p3:`💰 Proven income opportunity\n\nWinCoin from $50. Price $0.6→$1. Daily USDT + 8–15%/month.\n\n👉 https://win2.pro?ic=BnE`,
+  en_t1:`📌 What to do:\n1️⃣ Register\n2️⃣ Choose license (Lite $5/Pro $20/Ultra $100)\n3️⃣ Invite 5 partners\n4️⃣ Receive bonuses every month\n\n👉 https://win2.pro?ic=BnE`,
+  en_s1:`🚀 Win2Partners — earn without limits!\n💰 From $50. Return 8–15%/month.\n🤝 5 partners = 100% bonus every month!\n\n👉 https://win2.pro?ic=BnE`,
+  et_p1:`🌐 Kogukond muutub ärimudeli kasutajaks!\n\nWin2Partners — krüptopank, VPN, binaarsed optsioonid, e-mängud.\n\n📈 Passiivne — WinToken alates $50, hind $0,6→$1. Kuu tulu 8%–15%.\n🤝 Aktiivne — 5 partnerit = 100% panustest iga kuu!\n\n👉 https://win2.pro?ic=BnE`,
+  et_p3:`💰 Tõestatud tuluvõimalus investorile\n\nWinCoin alates $50. Hind $0,6→$1. Päevased USDT + 8–15%/kuu.\n\n👉 https://win2.pro?ic=BnE`,
+  ar_p1:`🌐 المجتمع يصبح مستخدماً لنموذج عمل تجاري!\n\nWin2Partners — بنك كريبتو، VPN، خيارات ثنائية.\n\n📈 سلبي — WinToken من $50، السعر $0.6→$1. عائد 8%–15%/شهر.\n🤝 نشط — 5 شركاء = 100% مكافأة كل شهر!\n\n👉 https://win2.pro?ic=BnE`,
+  es_p1:`🌐 ¡La comunidad se convierte en usuaria del modelo de negocio!\n\nWin2Partners — banco cripto, VPN, opciones binarias.\n\n📈 Pasivo — WinToken desde $50, precio $0,6→$1. Rendimiento 8%–15%.\n🤝 Activo — 5 socios = 100% de aportaciones cada mes!\n\n👉 https://win2.pro?ic=BnE`,
+  hi_p1:`🌐 समुदाय एक व्यापार मॉडल का उपयोगकर्ता बनता है!\n\nWin2Partners — क्रिप्टो बैंक, VPN, ई-गेम्स।\n\n📈 पैसिव — $50 से WinToken, 8%–15% मासिक.\n🤝 एक्टिव — 5 पार्टनर्स = 100% बोनस हर महीने!\n\n👉 https://win2.pro?ic=BnE`,
+  gr_p1:`🌐 Η κοινότητα γίνεται χρήστης επιχειρηματικού μοντέλου!\n\nWin2Partners — κρύπτο τράπεζα, VPN, e-παιχνίδια.\n\n📈 Παθητικό — WinToken από $50, τιμή $0,6→$1. Μηνιαία 8%–15%.\n🤝 Ενεργό — 5 συνεργάτες = 100% μπόνους κάθε μήνα!\n\n👉 https://win2.pro?ic=BnE`,
+  de_p1:`🌐 Die Community wird zum Nutzer eines Geschäftsmodells!\n\nWin2Partners — Krypto-Bank, VPN, binäre Optionen.\n\n📈 Passiv — WinToken ab $50, Preis $0,6→$1. Monatsrendite 8%–15%.\n🤝 Aktiv — 5 Partner = 100% der Beiträge jeden Monat!\n\n👉 https://win2.pro?ic=BnE`,
+  lt_p1:`🌐 Bendruomenė tampa verslo modelio naudotoja!\n\nWin2Partners — kripto bankas, VPN, e-žaidimai.\n\n📈 Pasyvus — WinToken nuo $50, kaina $0,6→$1. Mėnesinis 8%–15%.\n🤝 Aktyvus — 5 partneriai = 100% kiekvieną mėnesį!\n\n👉 https://win2.pro?ic=BnE`,
+  lv_p1:`🌐 Kopiena kļūst par biznesa modeļa lietotāju!\n\nWin2Partners — kripto banka, VPN, e-spēles.\n\n📈 Pasīvs — WinToken no $50, cena $0,6→$1. Mēneša 8%–15%.\n🤝 Aktīvs — 5 partneri = 100% katru mēnesi!\n\n👉 https://win2.pro?ic=BnE`,
+};
+function copyMsg(btn,key){
+  navigator.clipboard.writeText(msgs[key]||'https://win2.pro?ic=BnE').then(()=>{
+    const o=btn.textContent; btn.textContent='✅'; btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent=o;btn.classList.remove('copied');},2000);
+  });
+}
+function copyWallet(el){
+  navigator.clipboard.writeText(el.textContent.trim()).then(()=>{
+    const o=el.textContent; el.textContent='✅ Kopeeritud!';
+    setTimeout(()=>{el.textContent=o;},2000);
+  });
+}
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+function submitOrder(){
+  const link=document.getElementById('ref-link').value.trim();
+  const email=document.getElementById('ref-email').value.trim();
+  if(!link){alert('Palun sisesta oma viitelink!');return;}
+  const msg=`✨ Uus Win2Partners lehe tellimus!\n\nViitelink: ${link}\nE-mail: ${email||'—'}\n\nMakse: 1 USDT BEP-20\nAadress: 0x7449e50e576cAAcCC21259d982972Ad0f518E6C6`;
+  window.open('https://t.me/heispaces?text='+encodeURIComponent(msg),'_blank');
+  closeModal();
+  alert('✅ Taotlus saadetud!\n\nPärast 1 USDT makse kontrollimist aktiveerub sinu leht automaatselt (5–15 min).');
+}
+</script>
+</body>
+</html>
